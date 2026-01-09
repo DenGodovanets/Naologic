@@ -1,0 +1,124 @@
+.work-order-bar {
+  position: absolute;
+  top: 11px;
+  height: 38px;
+  width: 381px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  cursor: pointer;
+  gap: 8px;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 0 1px rgba(222, 224, 255, 1);
+  background-color: rgba(237, 238, 255, 1);
+  z-index: 1;
+  &.open {
+    background-color: var(--color-blue-light90);
+    box-shadow: 0 0 0 1px var(--color-blue-light80);
+  }
+
+  &.in-progress {
+    background-color: var(--color-purple-light90);
+    box-shadow: 0 0 0 1px var(--color-purple-light80);
+  }
+
+  &.complete {
+    background-color: var(--color-green-light90);
+    box-shadow: 0 0 0 1px var(--color-green-light80);
+  }
+
+  &.blocked {
+    background-color: var(--color-orange-light90);
+    box-shadow: 0 0 0 1px var(--color-orange-light80);
+  }
+
+  .bar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+
+    .bar-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .menu-button {
+    flex-shrink: 0;
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background-color: var(--color-dark-light80);
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    color: var(--color-dark-base);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &:hover {
+    .menu-button {
+      opacity: 1;
+    }
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 1);
+    box-shadow:
+      0 0 0 1px rgba(104, 113, 150, 0.1),
+      0 2.5px 3px -1.5px rgba(200, 207, 233, 1),
+      0 4.5px 5px -1px rgba(216, 220, 235, 1);
+    border-radius: 5px;
+    z-index: 1200;
+    margin-top: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .menu-item {
+      flex: 1;
+      width: 100%;
+      padding: 0 12px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      color: rgba(47, 48, 89, 1);
+      transition: background-color 0.15s ease;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        background-color: rgba(237, 238, 255, 1);
+      }
+
+      &.delete-item {
+        color: rgba(177, 54, 0, 1);
+
+        &:hover {
+          background-color: rgba(177, 54, 0, 0.05);
+        }
+      }
+    }
+  }
+}
