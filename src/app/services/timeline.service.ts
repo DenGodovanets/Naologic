@@ -116,7 +116,7 @@ export class TimelineService {
         return `${monthStart} ${dayStart}-${dayEnd}`;
 
       case 'month':
-        return date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+        return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
       default:
         return date.toDateString();
