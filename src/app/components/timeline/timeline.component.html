@@ -1,0 +1,130 @@
+<!-- Timeline Component Template -->
+<div class="timeline">
+  <!-- Header -->
+  <div class="timeline-header">
+    <h1>{{ labels.header.title }}</h1>
+
+    <div class="zoom-controls">
+      <label>{{ labels.header.timescaleLabel }}:</label>
+      <select
+        [ngModel]="zoomLevel()"
+        (change)="changeZoom($any($event.target).value)"
+        class="zoom-select"
+      >
+        <option value="day">{{ labels.timescale.day }}</option>
+        <option value="week">{{ labels.timescale.week }}</option>
+        <option value="month">{{ labels.timescale.month }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Timeline Grid -->
+  <div class="timeline-wrapper">
+    <div class="work-center-panel">
+      <div class="work-center-header">{{ labels.panel.workCentersTitle }}</div>
+      <div class="work-center-list">
+        @for (item of centersWithWorkOrders(); track item.center.docId; let i = $index) {
+          <div
+            class="work-center-row"
+            [style.height.px]="rowHeight"
+            [class.hover]="hoveredWorkCenterId() === item.center.docId"
+          >
+            <div class="work-center-name">{{ item.center.data.name }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="timeline-scroll-container">
+      <!-- Column Headers -->
+      <div class="timeline-header-row">
+        @for (col of timelineColumns(); track col.date; let i = $index) {
+          <div class="timeline-column-header" [style.width.px]="columnWidth">
+            <div class="column-label">{{ col.label }}</div>
+            @if (col.dayOfWeek) {
+              <div class="column-day">{{ col.dayOfWeek }}</div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Work Order Rows -->
+      <div
+        #timelineGrid
+        class="timeline-grid"
+        [style.width.px]="timelineColumns().length * columnWidth"
+      >
+        @for (item of centersWithWorkOrders(); track item.center.docId; let i = $index) {
+          <div
+            class="work-center-row"
+            #rowElement
+            [style.height.px]="rowHeight"
+            [style.width.px]="timelineColumns().length * columnWidth"
+            (click)="onTimelineClick($event, item.center.docId)"
+            (mouseenter)="onRowHover(rowElement, true, item.center.docId)"
+            (mouseleave)="onRowHover(rowElement, false)"
+            (mousemove)="onRowMouseMove($event, i)"
+          >
+            <!-- Hover Tooltip -->
+            @if (hoveredRowIndex() === i) {
+              <div
+                class="row-hover-tooltip"
+                [style.top.px]="tooltipY()"
+                [style.left.px]="tooltipX()"
+              >
+                <div class="tooltip-content">
+                  {{ labels.tooltip.clickToAddDates }}
+                  {{ centersWithWorkOrders()[i].center.data.name }}
+                </div>
+              </div>
+            }
+
+            <!-- Work Order Bars -->
+            @for (workOrder of item.workOrders; track workOrder.docId; let barIndex = $index) {
+              <app-work-order-bar
+                [workOrder]="workOrder"
+                [barPosition]="getBarPosition(workOrder.data.startDate)"
+                [barWidth]="getBarWidth(workOrder.data.startDate, workOrder.data.endDate)"
+                (editClick)="openEditPanel(workOrder)"
+                (deleteClick)="onWorkOrderDeleted(workOrder.docId)"
+              >
+              </app-work-order-bar>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="grid-lines">
+        @for (col of timelineColumns(); track col.date; let i = $index) {
+          <div
+            class="grid-line"
+            [style.left.px]="i * columnWidth"
+            [style.width.px]="columnWidth"
+          ></div>
+        }
+      </div>
+
+      <!-- Today Indicator -->
+      <div
+        class="today-indicator"
+        [style.left.px]="todayIndicatorPosition()"
+        aria-label="Today"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Panel -->
+  @if (showPanel()) {
+    <app-work-order-panel
+      [mode]="panelMode()"
+      [workCenterId]="selectedWorkCenterId() || ''"
+      [workOrderId]="selectedWorkOrderId() || ''"
+      [prefilledStartDate]="prefilledStartDate()"
+      [workOrder]="selectedWorkOrder()"
+      [allWorkOrders]="workOrders()"
+      (saved)="closePanel()"
+      (closed)="closePanel()"
+    >
+    </app-work-order-panel>
+  }
+</div>

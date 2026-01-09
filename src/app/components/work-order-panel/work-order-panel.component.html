@@ -1,0 +1,157 @@
+<div class="panel-backdrop" (click)="onBackdropClick()">
+  <div class="panel-content" (click)="$event.stopPropagation()">
+    <!-- Header with Title and Actions -->
+    <div class="panel-header">
+      <div class="header-content">
+        <h2>
+          {{ mode() === modeEnum.CREATE ? labels.header.createTitle : labels.header.editTitle }}
+        </h2>
+        <p class="header-subtitle">{{ labels.header.subtitle }}</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-text" (click)="onCancel()">
+          {{ labels.buttons.cancel }}
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="!form()?.valid || isSubmitting()"
+          (click)="onSubmit()"
+        >
+          {{
+            isSubmitting()
+              ? labels.buttons.saving
+              : mode() === modeEnum.CREATE
+                ? labels.buttons.create
+                : labels.buttons.save
+          }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <form [formGroup]="form()!" (ngSubmit)="onSubmit()" class="work-order-form">
+      <!-- Error Messages -->
+      @if (errorMessage()) {
+        <div class="error-message" [class.overlap-error]="overlapError()">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Work Order Name -->
+      <div class="form-group">
+        <label for="name">{{ labels.fields.name }}</label>
+        <input
+          type="text"
+          id="name"
+          [formControlName]="formControlName.NAME"
+          [placeholder]="labels.placeholders.name"
+          class="form-input"
+          [class.error]="
+            form()?.get(formControlName.NAME)?.invalid && form()?.get(formControlName.NAME)?.touched
+          "
+        />
+        <div
+          class="error-text"
+          *ngIf="
+            form()?.get(formControlName.NAME)?.invalid && form()?.get(formControlName.NAME)?.touched
+          "
+        >
+          @if (form()?.get(formControlName.NAME)?.hasError('required')) {
+            <span>{{ labels.errors.nameRequired }}</span>
+          }
+          @if (form()?.get(formControlName.NAME)?.hasError('minlength')) {
+            <span>{{ labels.errors.nameMinLength }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label for="status">{{ labels.fields.status }}</label>
+        <ng-select
+          id="status"
+          [formControlName]="formControlName.STATUS"
+          class="status-select"
+          [items]="statusOptions"
+          bindLabel="label"
+          bindValue="value"
+          [placeholder]="labels.placeholders.status"
+          [clearable]="false"
+          [searchable]="false"
+        >
+          <ng-template ng-label-tmp let-value="value">
+            @if (form()?.get(formControlName.STATUS)?.value) {
+              <app-status-badge
+                [status]="form()?.get(formControlName.STATUS)?.value"
+              ></app-status-badge>
+            }
+          </ng-template>
+        </ng-select>
+      </div>
+
+      <!-- End Date -->
+      <div class="form-group">
+        <label for="endDate">{{ labels.fields.endDate }}</label>
+        <input
+          type="date"
+          id="endDate"
+          [formControlName]="formControlName.END_DATE"
+          class="form-input"
+          [class.error]="
+            (form()?.get(formControlName.END_DATE)?.invalid ||
+              form()?.hasError('endDateBeforeStart')) &&
+            form()?.get(formControlName.END_DATE)?.touched
+          "
+        />
+        <div
+          class="error-text"
+          *ngIf="
+            form()?.get(formControlName.END_DATE)?.invalid &&
+            form()?.get(formControlName.END_DATE)?.touched
+          "
+        >
+          @if (form()?.get(formControlName.END_DATE)?.invalid) {
+            <div>{{ labels.errors.endDateRequired }}</div>
+          }
+        </div>
+        <div
+          class="error-text"
+          *ngIf="
+            form()?.hasError('endDateBeforeStart') && form()?.get(formControlName.END_DATE)?.touched
+          "
+        >
+          @if (form()?.hasError('endDateBeforeStart')) {
+            <div>{{ labels.errors.endDateBeforeStart }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Start Date -->
+      <div class="form-group">
+        <label for="startDate">{{ labels.fields.startDate }}</label>
+        <input
+          type="date"
+          id="startDate"
+          [formControlName]="formControlName.START_DATE"
+          class="form-input"
+          [class.error]="
+            form()?.get(formControlName.START_DATE)?.invalid &&
+            form()?.get(formControlName.START_DATE)?.touched
+          "
+        />
+        <div
+          class="error-text"
+          *ngIf="
+            form()?.get(formControlName.START_DATE)?.invalid &&
+            form()?.get(formControlName.START_DATE)?.touched
+          "
+        >
+          @if (form()?.get(formControlName.START_DATE)?.invalid) {
+            <div>{{ labels.errors.startDateRequired }}</div>
+          }
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

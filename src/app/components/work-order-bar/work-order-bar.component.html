@@ -1,0 +1,25 @@
+<div
+  class="work-order-bar"
+  [ngClass]="workOrder()?.data?.status"
+  [style.left.px]="barPosition()"
+  [style.width.px]="barWidth()"
+>
+  <!-- Bar Content -->
+  @if (workOrder()) {
+    <div class="bar-content">
+      <span class="bar-name">{{ workOrder()!.data.name }}</span>
+      <app-status-badge [status]="workOrder()!.data.status"></app-status-badge>
+    </div>
+  }
+
+  <!-- Menu Button (visible on hover) -->
+  <button class="menu-button" (click)="toggleMenu($event)" title="More actions">⋯</button>
+
+  <!-- Dropdown Menu -->
+  @if (showMenu) {
+    <div class="dropdown-menu">
+      <button class="menu-item edit-item" (click)="onEdit($event)">Edit</button>
+      <button class="menu-item delete-item" (click)="onDelete($event)">Delete</button>
+    </div>
+  }
+</div>

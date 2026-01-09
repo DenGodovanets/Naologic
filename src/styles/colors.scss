@@ -1,0 +1,87 @@
+/**
+ * Color System
+ */
+
+@use 'sass:color';
+
+// Primary Brand Colors
+$color-blue: #00b0bf;
+$color-purple: #3e40db;
+$color-green: #08a268;
+$color-orange: #b13600;
+$color-white: #ffffff;
+$color-dark: #2f3059;
+
+:root {
+  /* Primary Colors */
+  --color-primary-blue: #{$color-blue};
+  --color-primary-purple: #{$color-purple};
+  --color-primary-green: #{$color-green};
+  --color-primary-orange: #{$color-orange};
+  --color-primary-white: #{$color-white};
+  --color-primary-dark: #{$color-dark};
+
+  /* White Scale */
+  --color-white-light80: #{color.scale($color-white, $lightness: 80%)};
+  --color-white-light50: #{color.scale($color-white, $lightness: 50%)};
+  --color-white-light30: #{color.scale($color-white, $lightness: 30%)};
+  --color-white-base: #{$color-white};
+
+  /* Dark Scale */
+  --color-dark-light98: #{color.scale($color-dark, $lightness: 98%)};
+  --color-dark-light80: #{color.scale($color-dark, $lightness: 80%)};
+  --color-dark-light50: #{color.scale($color-dark, $lightness: 50%)};
+  --color-dark-light30: #{color.scale($color-dark, $lightness: 30%)};
+
+  --color-dark-base: #{$color-dark};
+
+  /* Blue Scale */
+  --color-blue-light95: #{color.scale($color-blue, $lightness: 95%)};
+  --color-blue-light90: #{color.scale($color-blue, $lightness: 90%)};
+  --color-blue-light80: #{color.scale($color-blue, $lightness: 80%)};
+  --color-blue-light50: #{color.scale($color-blue, $lightness: 50%)};
+  --color-blue-light30: #{color.scale($color-blue, $lightness: 30%)};
+  --color-blue-base: #{$color-blue};
+
+  /* Purple Scale */
+  --color-purple-light95: #{color.scale($color-purple, $lightness: 95%)};
+  --color-purple-light90: #{color.scale($color-purple, $lightness: 90%)};
+  --color-purple-light80: #{color.scale($color-purple, $lightness: 80%)};
+  --color-purple-light50: #{color.scale($color-purple, $lightness: 50%)};
+  --color-purple-light30: #{color.scale($color-purple, $lightness: 30%)};
+  --color-purple-base: #{$color-purple};
+
+  /* Green Scale */
+  --color-green-light95: #{color.scale($color-green, $lightness: 95%)};
+  --color-green-light90: #{color.scale($color-green, $lightness: 90%)};
+  --color-green-light80: #{color.scale($color-green, $lightness: 80%)};
+  --color-green-light50: #{color.scale($color-green, $lightness: 50%)};
+  --color-green-light30: #{color.scale($color-green, $lightness: 30%)};
+  --color-green-base: #{$color-green};
+
+  /* Orange Scale */
+  --color-orange-light95: #{color.scale($color-orange, $lightness: 95%)};
+  --color-orange-light90: #{color.scale($color-orange, $lightness: 90%)};
+  --color-orange-light50: #{color.scale($color-orange, $lightness: 50%)};
+  --color-orange-light30: #{color.scale($color-orange, $lightness: 30%)};
+  --color-orange-base: #{$color-orange};
+
+  /* Status Colors */
+  --color-status-open: var(--color-blue-base);
+  --color-status-open-bg: var(--color-blue-light80);
+
+  --color-status-in-progress: var(--color-purple-base);
+  --color-status-in-progress-bg: var(--color-purple-light80);
+
+  --color-status-complete: var(--color-green-base);
+  --color-status-complete-bg: var(--color-green-light80);
+
+  --color-status-blocked: var(--color-orange-base);
+  --color-status-blocked-bg: var(--color-orange-light90);
+
+  /* Overlay Colors (with transparency) */
+  --color-dark-overlay: rgba(47, 48, 89, 0.1);
+  --color-purple-overlay: rgba(62, 64, 219, 0.1);
+  --color-orange-overlay: rgba(177, 54, 0, 0.1);
+  --color-backdrop-overlay: rgba(0, 0, 0, 0.5);
+}
