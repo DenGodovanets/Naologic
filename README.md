@@ -72,6 +72,50 @@ npm start
 
 Navigate to `http://localhost:4200/` in your browser. The application will automatically reload when you modify source files.
 
+## 🧪 Testing
+
+This project includes a comprehensive automated test suite using **Vitest**.
+
+### Running Tests
+
+```bash
+# Run tests once
+npm test
+
+# Run tests in watch mode (auto-rerun on file changes)
+npm run test:watch
+
+# Run tests with UI dashboard
+npm run test:ui
+```
+
+### Test Coverage
+
+**45 tests across 8 test suites:**
+
+- **Components** (25 tests):
+  - Status Badge Component (4 tests)
+  - Work Order Bar Component (6 tests)
+  - Work Order Panel Component (8 tests)
+  - Timeline Component (7 tests)
+
+- **Services** (20 tests):
+  - Timeline Service (5 tests)
+  - Work Order Validation Service (6 tests)
+  - Work Order Data Service (7 tests)
+  - App (2 tests)
+
+### What's Tested
+
+✅ Component rendering and lifecycle
+✅ Form validation and error handling
+✅ Overlap detection algorithm
+✅ Date calculations and positioning
+✅ CRUD operations (Create, Read, Update, Delete)
+✅ Status badge display
+✅ Menu interactions
+✅ Panel open/close behavior
+
 ## 📖 How to Use
 
 ### Viewing the Timeline

@@ -140,7 +140,7 @@ export class TimelineComponent {
   updateTimeline(): void {
     const columns = this.timelineService.getTimelineColumns(this.zoomLevel());
     this.timelineColumns.set(columns);
-    
+
     // Update today indicator position
     const todayPos = this.timelineService.getTodayPosition(columns, this.columnWidth);
     this.todayIndicatorPosition.set(todayPos);
